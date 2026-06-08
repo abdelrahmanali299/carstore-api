@@ -1,0 +1,734 @@
+{
+  "info": {
+    "_postman_id": "babd9dc6-5b34-4c23-abc9-ba82768a0211",
+    "name": "CarStore API",
+    "description": "Complete CarStore REST API — Auth, Cars with 3D Models, User",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40014056"
+  },
+  "item": [
+    {
+      "name": "🏥 Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Check if API is running"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "🔐 Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ahmed@test.com\",\n  \"password\": \"password123\",\n  \"firstName\": \"Ahmed\",\n  \"lastName\": \"Mohamed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "description": "Create new account. Token saved automatically."
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ahmed@test.com\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Login. Token saved automatically."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Me",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            },
+            "description": "Get current logged in user"
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/refresh",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "refresh"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
+            },
+            "description": "Logout and revoke refresh token"
+          },
+          "response": []
+        },
+        {
+          "name": "Google OAuth (open in browser)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/google",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "google"
+              ]
+            },
+            "description": "⚠️ Open this URL in your BROWSER not Postman. After login copy the accessToken from the redirect URL and paste into collection variable."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "🚗 Cars",
+      "item": [
+        {
+          "name": "Get All Cars",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cars",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cars"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "",
+                  "description": "Search by brand or model",
+                  "disabled": true
+                },
+                {
+                  "key": "brand",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "model",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "condition",
+                  "value": "",
+                  "description": "new | used | certified_pre_owned",
+                  "disabled": true
+                },
+                {
+                  "key": "modelType",
+                  "value": "",
+                  "description": "sedan | suv | truck | coupe | convertible | any custom",
+                  "disabled": true
+                },
+                {
+                  "key": "city",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "color",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "fuelType",
+                  "value": "",
+                  "description": "gasoline | diesel | electric | hybrid | plug_in_hybrid",
+                  "disabled": true
+                },
+                {
+                  "key": "transmission",
+                  "value": "",
+                  "description": "automatic | manual | cvt",
+                  "disabled": true
+                },
+                {
+                  "key": "driveType",
+                  "value": "",
+                  "description": "fwd | rwd | awd | 4wd",
+                  "disabled": true
+                },
+                {
+                  "key": "minPrice",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "maxPrice",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "minYear",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "maxYear",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "minMileage",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "maxMileage",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "minRating",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "isFeatured",
+                  "value": "true",
+                  "disabled": true
+                },
+                {
+                  "key": "sortBy",
+                  "value": "createdAt",
+                  "description": "price | year | mileage | rating | createdAt | viewCount",
+                  "disabled": true
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "desc",
+                  "description": "asc | desc",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Get all cars. Enable any filter param by unchecking the disable box."
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Cars — Filter Example",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cars?condition=used&minPrice=5000&maxPrice=80000&sortBy=price&sortOrder=asc&page=1&limit=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cars"
+              ],
+              "query": [
+                {
+                  "key": "condition",
+                  "value": "used"
+                },
+                {
+                  "key": "minPrice",
+                  "value": "5000"
+                },
+                {
+                  "key": "maxPrice",
+                  "value": "80000"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "price"
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "asc"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Featured Cars",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cars/featured",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cars",
+                "featured"
+              ]
+            },
+            "description": "Get featured cars for home screen"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Filter Options",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cars/filter-options",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cars",
+                "filter-options"
+              ]
+            },
+            "description": "Get all brands, cities, price range — for filter screen dropdowns in Flutter"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Car By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cars/{{carId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cars",
+                "{{carId}}"
+              ]
+            },
+            "description": "Get single car details. carId is saved automatically after Create Car."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Car (with Cloudinary URL)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"brand\": \"Mercedes\",\n  \"model\": \"C40\",\n  \"year\": 2023,\n  \"trim\": \"AMG Line\",\n  \"price\": 75000,\n  \"originalPrice\": 80000,\n  \"condition\": \"new\",\n  \"modelType\": \"sedan\",\n  \"model3dUrl\": \"https://res.cloudinary.com/your_cloud/raw/upload/carstore/car-models/mercedes_c40.glb\",\n  \"mileage\": 0,\n  \"color\": \"Black\",\n  \"city\": \"Cairo\",\n  \"location\": \"Nasr City, Cairo\",\n  \"fuelType\": \"electric\",\n  \"transmission\": \"automatic\",\n  \"driveType\": \"awd\",\n  \"engineSize\": \"2.0L\",\n  \"horsepower\": 408,\n  \"doors\": 4,\n  \"seats\": 5,\n  \"description\": \"Mercedes C40 AMG fully electric in perfect condition\",\n  \"features\": [\n    \"Autopilot\",\n    \"Cruise Control\",\n    \"Sunroof\",\n    \"Panoramic Roof\",\n    \"Bluetooth\",\n    \"Apple CarPlay\",\n    \"Android Auto\",\n    \"Backup Camera\",\n    \"360 Camera\",\n    \"Parking Sensors\",\n    \"Lane Assist\",\n    \"Blind Spot Monitor\",\n    \"Heated Seats\",\n    \"Leather Seats\",\n    \"Navigation System\",\n    \"Wireless Charging\",\n    \"Keyless Entry\",\n    \"Push Start\",\n    \"LED Headlights\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/cars/with-url",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cars",
+                "with-url"
+              ]
+            },
+            "description": "🔒 Requires token.\n\nSteps to get model3dUrl:\n1. Go to cloudinary.com → Media Library → Upload\n2. Pick your compressed .glb file\n3. Copy the URL after upload\n4. Paste it as model3dUrl\n\nAll fields explained:\n- trim: AMG | Sport | Limited | Base\n- condition: new | used | certified_pre_owned\n- modelType: sedan | suv | truck | coupe | convertible | any custom\n- fuelType: gasoline | diesel | electric | hybrid | plug_in_hybrid\n- transmission: automatic | manual | cvt\n- driveType: fwd | rwd | awd | 4wd\n- originalPrice: original price before discount\n- features: any array of strings"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Car",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 70000,\n  \"originalPrice\": 75000,\n  \"status\": \"available\",\n  \"modelType\": \"sedan\",\n  \"model3dUrl\": \"https://res.cloudinary.com/your_cloud/raw/upload/new_model.glb\",\n  \"color\": \"White\",\n  \"mileage\": 5000,\n  \"description\": \"Updated description\",\n  \"features\": [\"Autopilot\", \"Sunroof\", \"Bluetooth\"]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/cars/{{carId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cars",
+                "{{carId}}"
+              ]
+            },
+            "description": "🔒 Requires token. Only send fields you want to change.\nstatus options: available | sold | reserved | hidden"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Car",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cars/{{carId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cars",
+                "{{carId}}"
+              ]
+            },
+            "description": "🔒 Requires token. Deletes car from database."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "👤 User",
+      "item": [
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "profile"
+              ]
+            },
+            "description": "🔒 Get logged in user profile"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "firstName",
+                  "value": "Ahmed",
+                  "type": "text"
+                },
+                {
+                  "key": "lastName",
+                  "value": "Mohamed",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "+201234567890",
+                  "type": "text"
+                },
+                {
+                  "key": "avatar",
+                  "type": "file",
+                  "description": "Optional profile photo",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "profile"
+              ]
+            },
+            "description": "🔒 Update name, phone, avatar"
+          },
+          "response": []
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"password123\",\n  \"newPassword\": \"newpassword456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/change-password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "change-password"
+              ]
+            },
+            "description": "🔒 Only for email/password accounts"
+          },
+          "response": []
+        },
+        {
+          "name": "My Listings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/my-listings?page=1&limit=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "my-listings"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "available",
+                  "description": "available | sold | reserved | hidden",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "🔒 Get all cars listed by logged in user"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Account",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/account",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "account"
+              ]
+            },
+            "description": "🔒 Permanently delete account"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const res = pm.response.json();",
+          "if (res.data && res.data.accessToken) {",
+          "  pm.collectionVariables.set('accessToken', res.data.accessToken);",
+          "  pm.collectionVariables.set('refreshToken', res.data.refreshToken);",
+          "  console.log('✅ Tokens saved');",
+          "}",
+          "if (res.data && res.data.car && res.data.car.id) {",
+          "  pm.collectionVariables.set('carId', res.data.car.id);",
+          "  console.log('✅ Car ID saved: ' + res.data.car.id);",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://carstore-api.vercel.app/api",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refreshToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "carId",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
